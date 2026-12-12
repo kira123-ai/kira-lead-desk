@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #f3f2f2;
+  --color-surface: #ffffff;
+  --color-raised: #f3f3f3;
+  --color-fg: #181818;
+  --color-muted: #706e6b;
+  --color-gold: #0176d3;
+  --color-ink: #ffffff;
+  --color-line: #dddbda;
+  --color-navy: #032d60;
+  --font-sans: "Source Sans 3", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 0.25rem;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    line-height: 1.45;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+}
+
+@layer components {
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .field span {
+    font-size: 0.75rem;
+    color: var(--color-muted);
+  }
+
+  .control {
+    width: 100%;
+    min-height: 2.75rem;
+    border-radius: 0.25rem;
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    padding: 0.5rem 0.75rem;
+  }
+
+  .control:focus {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 1px;
+  }
+}
