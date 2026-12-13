@@ -101,7 +101,7 @@ export function nextDayStamp() {
 }
 
 export function normalizeLead(raw: Partial<Lead> & Pick<Lead, "id" | "name" | "phone">): Lead {
-  const status = raw.status && STATUSES.includes(raw.status) ? raw.status : "Open";
+  const status: Status = "Cold"; // demo: all leads cold
   const tasks = Array.isArray(raw.tasks)
     ? raw.tasks.filter(
         (task): task is LeadTask =>
