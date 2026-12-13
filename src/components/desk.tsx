@@ -278,6 +278,9 @@ export function Desk() {
           ) : null}
         </div>
       </header>
+      <div className="bg-gold/10 border-b border-gold/30 px-3 py-1.5 text-xs text-gold text-center">
+        Confidential · Manager evaluation only · Dates shown in IST
+      </div>
 
       <div className="lg:grid lg:grid-cols-3">
       <main className="mx-auto w-full max-w-6xl px-3 py-3 lg:col-span-2 lg:max-w-none">
@@ -551,6 +554,7 @@ export function Desk() {
 }
 
 function taskLabel(lead: Lead) {
+  const due = lead.followUp ? ` · due ${lead.followUp}` : "";
   const open = (lead.tasks ?? []).find((task) => !task.done);
   if (open) return open.type === "Follow-up" ? `FUP ${open.due}` : open.type;
   const done = lead.tasks?.[0];
