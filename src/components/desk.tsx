@@ -66,6 +66,7 @@ export function Desk() {
   const toggleTask = useLeadStore((s) => s.toggleTask);
   const remove = useLeadStore((s) => s.remove);
   const mergeSeed = useLeadStore((s) => s.mergeSeed);
+  const runAutomations = useLeadStore((s) => s.runAutomations);
   const replaceAll = useLeadStore((s) => s.replaceAll);
   const access = useAccess();
 
@@ -244,7 +245,18 @@ export function Desk() {
         </Link>
         <div className="ml-auto flex items-center gap-2">
           <UserButton />
-          {access.canExport ? (
+          
+          <button
+            type="button"
+            onClick={() => {
+              const r = runAutomations();
+              setNotice(r.scheduled ? `Automations: scheduled ${r.scheduled} follow-ups · ${r.due} due` : "Automations: book is current");
+            }}
+            className="inline-flex h-9 items-center gap-1 rounded px-2 text-sm text-white"
+          >
+            Auto
+          </button>
+{access.canExport ? (
             <button
               type="button"
               onClick={exportCsv}

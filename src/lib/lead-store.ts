@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import {
+  isClosed,
   formatPhone,
   nextDayStamp,
   normalizeLead,
@@ -23,6 +24,7 @@ type Store = {
   remove: (id: string) => void;
   replaceAll: (leads: Lead[]) => void;
   mergeSeed: () => number;
+  runAutomations: () => { due: number; scheduled: number };
 };
 
 const memory = new Map<string, string>();
@@ -147,6 +149,36 @@ export const useLeadStore = create<Store>()(
       },
       remove: (id) => set({ leads: get().leads.filter((lead) => lead.id !== id) }),
       replaceAll: (leads) => set({ leads }),
+      
+      runAutomations: () => {
+        const today = todayStamp();
+        let due = 0;
+        let scheduled = 0;
+        const leads = get().leads.map((lead) => {
+          if (isClosed(lead.status)) return lead;
+          const hasOpenFup = (lead.tasks ?? []).some((t) => t.type === "Follow-up" && !t.done);
+          const needsFup = !lead.followUp || lead.followUp < today;
+          if (needsFup && !hasOpenFup) {
+            due++;
+            scheduled++;
+            const next = nextDayStamp();
+            return {
+              ...lead,
+              followUp: next,
+              status: lead.status === "Open" || lead.status === "New" ? "Follow-up" : lead.status,
+              tasks: [
+                { id: `auto-${Date.now()}-${lead.id}`, type: "Follow-up" as const, due: next, done: false },
+                ...(lead.tasks ?? []),
+              ],
+              updatedAt: new Date().toISOString(),
+            };
+          }
+          if (lead.followUp && lead.followUp <= today) due++;
+          return lead;
+        });
+        set({ leads });
+        return { due, scheduled };
+      },
       mergeSeed: () => {
         const have = new Set(get().leads.map((lead) => lead.id));
         const extra = seedLeads().filter((lead) => !have.has(lead.id));
