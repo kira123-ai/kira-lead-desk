@@ -256,6 +256,19 @@ export function Desk() {
           >
             Auto
           </button>
+          <button
+            type="button"
+            onClick={() => {
+              const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+              const due = book.filter((l) => !isClosed(l.status) && l.followUp && l.followUp <= today);
+              const lines = due.slice(0, 25).map((l) => `• ${l.name} (${l.phone}) — ${l.project || "—"} · due ${l.followUp}`);
+              const text = `Sterlite Demo CRM — ${due.length} due follow-ups\n\n${lines.join("\n") || "None due."}\n\nhttps://sterlite-demo-crm.vercel.app`;
+              navigator.clipboard.writeText(text).then(() => setNotice(`Due list copied (${due.length}). Paste into email.`));
+            }}
+            className="inline-flex h-9 items-center gap-1 rounded px-2 text-sm text-white"
+          >
+            Notify
+          </button>
 {access.canExport ? (
             <button
               type="button"
