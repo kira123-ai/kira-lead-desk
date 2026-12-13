@@ -1,4 +1,5 @@
 export const STATUSES = [
+  "Cold",
   "Open",
   "New",
   "Active",
@@ -295,7 +296,7 @@ export function seedLeads(): Lead[] {
       project: "",
       vertical: "Desk",
       requirement: "",
-      status: "Open",
+      status: "Cold",
       notes: "",
       followUp: "",
       updatedAt: IMPORTED_AT,

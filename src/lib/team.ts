@@ -6,7 +6,7 @@ export const SEAT_CAP = 20;
 
 export const DEFAULT_TEAM = "Desk";
 
-export type TeamRole = "owner" | "stm" | "caller" | "viewer";
+export type TeamRole = "owner" | "stm" | "caller" | "viewer" | "presales" | "closing" | "ceo";
 
 export function tenantOf(lead: { vertical?: string }) {
   const name = lead.vertical?.trim();
@@ -57,7 +57,7 @@ type SeatInput = {
 };
 
 function asRole(role: string): TeamRole {
-  if (role === "owner" || role === "caller" || role === "stm") return role;
+  if (role === "owner" || role === "caller" || role === "stm" || role === "presales" || role === "closing" || role === "ceo") return role;
   return "viewer";
 }
 

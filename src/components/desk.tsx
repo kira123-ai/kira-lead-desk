@@ -24,6 +24,7 @@ import {
 import { useLeadStore } from "@/lib/lead-store";
 
 const PATH: Status[] = ["Open", "Active", "Qualified", "Proposal", "Site Visit"];
+const VERTICALS = ["Pre-sales", "Closing manager", "CEO"] as const;
 const FILTERS = ["All", "Due", ...STATUSES] as const;
 type Filter = (typeof FILTERS)[number];
 const QUEUES = [
@@ -280,14 +281,44 @@ export function Desk() {
             </button>
           ) : null}
           {access.canEdit ? (
-            <button
-              type="button"
-              onClick={() => setAdding(true)}
-              className="inline-flex h-9 items-center gap-1 rounded bg-gold px-3 text-sm font-semibold text-ink"
-            >
-              <Plus className="size-4" aria-hidden="true" />
-              New
-            </button>
+            <>
+              <button
+                type="button"
+                onClick={() => {
+                  const n = book.length;
+                  book.forEach((lead) => update(lead.id, { status: "Cold" as Status }));
+                  setNotice(`All ${n} leads set to Cold`);
+                }}
+                className="inline-flex h-9 items-center gap-1 rounded px-2 text-sm text-white"
+              >
+                Cold all
+              </button>
+              <select
+                className="h-9 rounded border border-white/20 bg-navy px-2 text-sm text-white"
+                defaultValue=""
+                onChange={(e) => {
+                  const v = e.target.value;
+                  if (!v) return;
+                  const n = book.length;
+                  book.forEach((lead) => update(lead.id, { vertical: v }));
+                  setNotice(`Assigned ${n} leads to ${v}`);
+                  e.target.value = "";
+                }}
+              >
+                <option value="">Assign…</option>
+                {VERTICALS.map((v) => (
+                  <option key={v} value={v}>{v}</option>
+                ))}
+              </select>
+              <button
+                type="button"
+                onClick={() => setAdding(true)}
+                className="inline-flex h-9 items-center gap-1 rounded bg-gold px-3 text-sm font-semibold text-ink"
+              >
+                <Plus className="size-4" aria-hidden="true" />
+                New
+              </button>
+            </>
           ) : null}
         </div>
       </header>
