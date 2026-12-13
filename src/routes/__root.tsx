@@ -3,7 +3,7 @@ import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import appCss from "../styles.css?url";
 
-const APP_NAME = "Sterlite Lead Desk";
+const APP_NAME = "Sterlite Demo CRM";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -14,7 +14,7 @@ export const Route = createRootRoute({
       { name: "theme-color", content: "#2c3e50" },
       {
         name: "description",
-        content: "Sterlite Lead Desk — Regal Park sales calling CRM.",
+        content: "Sterlite Demo CRM — purely confidential data. Manager evaluation only.",
       },
     ],
     links: [
