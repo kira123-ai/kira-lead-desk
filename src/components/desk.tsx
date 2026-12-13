@@ -236,8 +236,8 @@ export function Desk() {
   return (
     <div className="min-h-dvh pb-16">
       <header className="sticky top-0 z-20 flex h-12 items-center gap-3 bg-navy px-3 text-white">
-        <span className="grid size-8 place-items-center rounded bg-white/15 text-sm font-bold">LD</span>
-        <p className="text-base font-semibold">Leads</p>
+        <span className="grid h-8 min-w-12 place-items-center rounded bg-white/15 px-1.5 text-xs font-bold tracking-wide">KIRA</span>
+        <p className="text-base font-semibold">Lead Desk</p>
         {access.role !== "owner" ? <span className="text-sm">{access.vertical}</span> : null}
         <Link to="/team" className="text-sm text-white">
           Team
@@ -273,7 +273,7 @@ export function Desk() {
           <div>
             <h1 className="text-xl font-semibold">{queueTitle}</h1>
             <p className="text-sm text-muted">
-              {visible.length} items
+              {visible.length} items · KIRA
               {visible.length !== leads.length ? ` of ${leads.length}` : ""} · {OWNER} · {TERRITORY}
               {counts.contactedToday ? ` · ${counts.contactedToday} contacted today` : ""}
             </p>
