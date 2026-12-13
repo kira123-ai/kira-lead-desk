@@ -3,7 +3,7 @@ import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import appCss from "../styles.css?url";
 
-const APP_NAME = "KIRA Lead Desk";
+const APP_NAME = "Sterlite Lead Desk";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -11,10 +11,10 @@ export const Route = createRootRoute({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: APP_NAME },
-      { name: "theme-color", content: "#032d60" },
+      { name: "theme-color", content: "#2c3e50" },
       {
         name: "description",
-        content: "Lead list, record path, and click-to-call desk. Numbers stay in this browser.",
+        content: "Sterlite Lead Desk — Regal Park sales calling CRM.",
       },
     ],
     links: [
