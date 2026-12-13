@@ -237,8 +237,8 @@ export function Desk() {
   return (
     <div className="min-h-dvh pb-16">
       <header className="sticky top-0 z-20 flex h-12 items-center gap-3 bg-navy px-3 text-white">
-        <span className="grid h-8 min-w-20 place-items-center rounded bg-white/15 px-1.5 text-xs font-bold tracking-wide">STERLITE</span>
-        <p className="text-base font-semibold">Demo CRM</p>
+        
+        <p className="text-base font-semibold">Sterlite Demo CRM</p>
         {access.role !== "owner" ? <span className="text-sm">{access.vertical}</span> : null}
         <Link to="/team" className="text-sm text-white">
           Team
