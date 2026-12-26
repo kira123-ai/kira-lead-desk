@@ -241,6 +241,7 @@ export function Desk() {
         
         <p className="text-base font-semibold">Sterlite Demo CRM</p>
         {access.role !== "owner" ? <span className="text-sm">{access.vertical}</span> : null}
+        <a className="text-sm text-white" href="/thrive">Thrive</a>
         <Link to="/team" className="text-sm text-white">
           Team
         </Link>
