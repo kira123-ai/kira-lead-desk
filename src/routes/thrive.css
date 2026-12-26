@@ -1,0 +1,107 @@
+.thrive {
+  background: #f7f5ed;
+  color: #123f39;
+  min-height: 100vh;
+  font: 16px/1.55 system-ui;
+  overflow-wrap: anywhere;
+}
+.thrive header,
+.thrive aside,
+.thrive section {
+  padding: 24px max(6vw, calc(50vw - 540px));
+}
+.thrive header,
+.thrive aside {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.thrive aside div {
+  flex: 1 1 215px;
+}
+.thrive .intro {
+  background:
+    repeating-radial-gradient(circle at 95% 110%, transparent 0 25px, #d4eeaa25 26px 27px), #103e37;
+  color: white;
+  padding-block: clamp(48px, 8vw, 120px);
+}
+.thrive h1,
+.thrive h2 {
+  font: normal clamp(44px, 7vw, 95px)/1.04 Georgia;
+  letter-spacing: -0.04em;
+  margin: 22px 0;
+}
+.thrive h2 {
+  font-size: 36px;
+}
+.thrive h3 {
+  font-size: 21px;
+  font-weight: 600;
+  margin: 10px 0;
+}
+.thrive small {
+  letter-spacing: 0.15em;
+  font-weight: 700;
+}
+.thrive p {
+  max-width: 490px;
+  margin: 14px 0;
+}
+.thrive button,
+.thrive .intro a {
+  display: inline-block;
+  background: #124c42;
+  color: white;
+  padding: 13px 21px;
+  border-radius: 6px;
+  margin: 10px 8px 10px 0;
+}
+.thrive .intro a {
+  background: #d7f39b;
+  color: #103e37;
+  font-weight: 600;
+}
+.thrive article {
+  padding: clamp(18px, 3vw, 36px);
+  background: white;
+  margin: 16px 0;
+  border: 1px solid #dee3da;
+  border-radius: 12px;
+}
+.thrive form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+  align-items: end;
+}
+.thrive input:not([type="checkbox"], [type="hidden"]),
+.thrive select {
+  display: block;
+  width: 100%;
+  border: 1px solid #819993;
+  border-radius: 5px;
+  padding: 11px;
+  margin-top: 5px;
+}
+.thrive input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #124c42;
+}
+.thrive fieldset,
+.thrive label {
+  min-width: 0;
+}
+.thrive button:disabled {
+  opacity: 0.6;
+}
+.thrive [role="alert"] {
+  color: #992c19;
+}
+.thrive .notice:not(:empty) {
+  position: sticky;
+  top: 0;
+  background: #d7f39b;
+  padding: 12px;
+}
